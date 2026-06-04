@@ -407,13 +407,322 @@
       .draw-table-header { padding: 16px 16px 12px; }
       .group-divider { padding: 8px 16px; }
     }
+
+    /* ── FINAL LEADERBOARD ── */
+    .leaderboard-wrap {
+      display: none;
+      margin-top: 32px;
+      animation: fadeInUp 0.6s ease;
+    }
+    .leaderboard-wrap.visible { display: block; }
+    .leaderboard-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .leaderboard-header {
+      background: var(--kale);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .leaderboard-header h2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .leaderboard-header .lb-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #F0F0F0;
+      gap: 10px;
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-row.rank-1 { background: #FFFBEB; }
+    .lb-row.rank-2 { background: #FAFAFA; }
+    .lb-row.rank-3 { background: #FFF8F2; }
+    .lb-rank {
+      font-size: 13px;
+      font-weight: 900;
+      color: #bbb;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .lb-row.rank-1 .lb-rank { color: #B7791F; }
+    .lb-row.rank-2 .lb-rank { color: #718096; }
+    .lb-row.rank-3 .lb-rank { color: #C05621; }
+    .lb-medal { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+    .lb-flag { font-size: 22px; flex-shrink: 0; line-height: 1; }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-country {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--grey-80);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-person {
+      font-size: 12px;
+      color: var(--grey-60);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+    .lb-odds {
+      text-align: right;
+      flex-shrink: 0;
+      min-width: 72px;
+    }
+    .lb-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--kale);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .lb-bar-track {
+      height: 4px;
+      background: #EFEFEF;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .lb-bar-fill {
+      height: 4px;
+      background: var(--lime);
+      border-radius: 2px;
+    }
+    @media (max-width: 480px) {
+      .lb-row { padding: 10px 14px; }
+      .leaderboard-header { padding: 16px; }
+    }
+
+    /* ── DRAW RESULT MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 600;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.visible {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .modal-card {
+      background: white;
+      border-radius: 24px;
+      padding: 36px 32px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      animation: modalSlideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(36px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0)   scale(1);     }
+    }
+    .modal-x-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #F0F0F0;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--grey-60);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+      font-family: FriveJokker, Arial, sans-serif;
+    }
+    .modal-x-close:hover { background: #E0E0E0; color: var(--grey-80); }
+    .modal-flag {
+      font-size: 64px;
+      line-height: 1;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .modal-country-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--kale);
+      margin-bottom: 5px;
+    }
+    .modal-group-tag {
+      display: inline-block;
+      background: #F0F0F0;
+      color: var(--grey-60);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .modal-winner-block {
+      background: var(--kale);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .modal-winner-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+    .modal-winner-name {
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+    }
+    .modal-fact-block {
+      background: #F7F9F7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .modal-fact-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--kale);
+      margin-bottom: 6px;
+    }
+    .modal-fact-text {
+      font-size: 13px;
+      color: var(--grey-60);
+      line-height: 1.65;
+    }
+    .modal-odds-block { margin-bottom: 22px; }
+    .modal-odds-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--grey-60);
+    }
+    .modal-odds-pct { color: var(--kale); font-size: 14px; }
+    .modal-odds-bar-track {
+      height: 8px;
+      background: #F0F0F0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .modal-odds-bar-fill {
+      height: 8px;
+      background: var(--lime);
+      border-radius: 4px;
+      width: 0%;
+      transition: width 1s ease 0.2s;
+    }
+    .modal-btn-next {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--kale);
+      color: white;
+      font-family: FriveJokker, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+    .modal-btn-next:hover { background: #074d35; }
+    .modal-btn-close {
+      background: none;
+      border: none;
+      font-family: FriveJokker, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--grey-60);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .modal-btn-close:hover { background: #F5F5F5; color: var(--grey-80); }
+
+    /* confetti canvas — sits above everything, pointer-events:none so modal stays clickable */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 700;
+      display: none;
+    }
+
+    /* hot-team badge shown inside modal for teams > 5% */
+    .modal-hot-badge {
+      display: none;
+      background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+      color: #7B3F00;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      animation: hotPulse 0.7s ease-in-out infinite alternate;
+    }
+    .modal-hot-badge.visible { display: inline-block; }
+    @keyframes hotPulse {
+      from { transform: scale(1);    box-shadow: 0 0 0   0 rgba(255,180,0,0); }
+      to   { transform: scale(1.05); box-shadow: 0 0 14px 4px rgba(255,180,0,0.45); }
+    }
+
+    @media (max-width: 480px) {
+      .modal-card { padding: 28px 22px 22px; border-radius: 20px; }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-content">
-      <a href="/" aria-label="Frive Home">
+      <a href="https://frive.co.uk" aria-label="Frive Home" target="_blank" rel="noopener noreferrer">
         <svg width="60" height="32" viewBox="0 0 64 34" fill="none">
           <path d="M27.1093 5.47436L39.8848 0.518036C40.1147 0.428684 40.3738 0.6858 40.3428 0.970268L39.9012 5.01301C39.8118 5.82265 39.2243 6.54659 38.396 6.86752L32.499 9.15604C31.6688 9.4788 30.7474 9.34021 30.1362 8.80228L27.0801 6.11623C26.8611 5.92659 26.8794 5.56189 27.1093 5.47436Z" fill="#053827"/>
           <path d="M29.4721 33.5C29.2732 33.5 29.1108 33.3377 29.1108 33.1389V10.8009C29.1108 10.6021 29.2732 10.4398 29.4721 10.4398H34.5133C34.7122 10.4398 34.8746 10.6021 34.8746 10.8009V33.1371C34.8746 33.3359 34.7122 33.4982 34.5133 33.4982H29.4721V33.5Z" fill="#053827"/>
@@ -462,54 +771,54 @@
       <div class="setup-card">
         <label for="names-input">Participants</label>
         <span class="label-sub">One name per line — you need exactly 48</span>
-        <textarea id="names-input" placeholder="Alice Smith&#10;Bob Jones&#10;Charlie Brown&#10;...">Reece Taylor
-Adam Horne
-Luke Phillips
-George Taylor
-Jasmine McLean
-Vishwas
-Chris T
-Stuart
-Andy Latham
-Andy Hollands
-Harriet Lowe
-Anya McLoughlin
-Emma Zummerstein
-Glen Jordan
-Hamza Zidan
-Sam K
-Dhinesh
-Kshema
-Josie
-Connie
-Christa
-Reece Miller
-Ffion
-Fiona
-Siobhan
-Sam M
-Eddie
-Dasha
-Randy
-Sean
-Mike
-Neil
-Jody
-Catalin
-Caryn
+        <textarea id="names-input" placeholder="Alice Smith&#10;Bob Jones&#10;Charlie Brown&#10;...">James
+Sophie
+Tom
+Emma
+Liam
+Olivia
 Charlie
-Thom
-Danny Taylor
-Gavin
-Jack Miller
-Jay
-Karen
-Lauren
-Lee Kay Barry
-Leanne
-Boydy
-Emeke
-Dan Gosling</textarea>
+Grace
+Harry
+Lucy
+Jack
+Chloe
+Will
+Ava
+Oliver
+Isla
+George
+Amelia
+Noah
+Mia
+Ben
+Freya
+Dan
+Poppy
+Sam
+Ella
+Arthur
+Millie
+Henry
+Daisy
+Freddie
+Rosie
+Archie
+Lily
+Oscar
+Zoe
+Alfie
+Hannah
+Leo
+Ruby
+Max
+Bella
+Jake
+Ellie
+Ryan
+Evie
+Ethan
+Amy</textarea>
         <div class="name-count" id="name-count">0 names entered</div>
         <button class="start-btn" id="start-btn" onclick="startDraw()" disabled>
           Start the Draw
@@ -545,68 +854,209 @@ Dan Gosling</textarea>
         <div id="draw-table-body"></div>
       </div>
 
+      <!-- Win Odds Leaderboard (shown when draw is complete) -->
+      <div class="leaderboard-wrap" id="leaderboard-wrap">
+        <div class="leaderboard-card">
+          <div class="leaderboard-header">
+            <h2>🏆 Win Odds Leaderboard</h2>
+            <span class="lb-sub">Highest → lowest chance of winning</span>
+          </div>
+          <div id="leaderboard-body"></div>
+        </div>
+      </div>
+
     </div>
 
+  </div>
+
+  <!-- confetti canvas — rendered above everything for big-team celebrations -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ── DRAW RESULT MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-x-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <span class="modal-flag" id="modal-flag">⚽</span>
+      <div class="modal-country-name" id="modal-country-name">Country</div>
+      <div class="modal-group-tag" id="modal-group-tag">Group A</div>
+      <div class="modal-hot-badge" id="modal-hot-badge">🔥 Top Contender!</div>
+      <div class="modal-winner-block">
+        <div class="modal-winner-label">🎉 Drawn for</div>
+        <div class="modal-winner-name" id="modal-winner-name">Name</div>
+      </div>
+      <div class="modal-fact-block">
+        <div class="modal-fact-title">⚽ World Cup History</div>
+        <div class="modal-fact-text" id="modal-fact-text">—</div>
+      </div>
+      <div class="modal-odds-block">
+        <div class="modal-odds-header">
+          <span>🏆 Chance of winning</span>
+          <span class="modal-odds-pct" id="modal-odds-pct">0%</span>
+        </div>
+        <div class="modal-odds-bar-track">
+          <div class="modal-odds-bar-fill" id="modal-odds-bar-fill"></div>
+        </div>
+      </div>
+      <button class="modal-btn-next" id="modal-btn-next" onclick="drawNext()">Draw Next Team ↓</button>
+      <button class="modal-btn-close" onclick="closeModal()">Close</button>
+    </div>
   </div>
 
   <script>
     // ─── ALL 48 FIFA WORLD CUP 2026 NATIONS ───────────────────
     const COUNTRIES = [
-      { code: 'MEX',  name: 'Mexico',                flag: '🇲🇽', group: 'Group A' },
-      { code: 'RSA',  name: 'South Africa',           flag: '🇿🇦', group: 'Group A' },
-      { code: 'KOR',  name: 'South Korea',            flag: '🇰🇷', group: 'Group A' },
-      { code: 'CZE',  name: 'Czech Republic',         flag: '🇨🇿', group: 'Group A' },
-      { code: 'CAN',  name: 'Canada',                 flag: '🇨🇦', group: 'Group B' },
-      { code: 'BIH',  name: 'Bosnia and Herzegovina', flag: '🇧🇦', group: 'Group B' },
-      { code: 'QAT',  name: 'Qatar',                  flag: '🇶🇦', group: 'Group B' },
-      { code: 'SUI',  name: 'Switzerland',            flag: '🇨🇭', group: 'Group B' },
-      { code: 'BRA',  name: 'Brazil',                 flag: '🇧🇷', group: 'Group C' },
-      { code: 'MAR',  name: 'Morocco',                flag: '🇲🇦', group: 'Group C' },
-      { code: 'HAI',  name: 'Haiti',                  flag: '🇭🇹', group: 'Group C' },
-      { code: 'SCO',  name: 'Scotland',               flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', group: 'Group C' },
-      { code: 'USA',  name: 'United States',          flag: '🇺🇸', group: 'Group D' },
-      { code: 'PAR',  name: 'Paraguay',               flag: '🇵🇾', group: 'Group D' },
-      { code: 'AUS',  name: 'Australia',              flag: '🇦🇺', group: 'Group D' },
-      { code: 'TUR',  name: 'Turkey',                 flag: '🇹🇷', group: 'Group D' },
-      { code: 'GER',  name: 'Germany',                flag: '🇩🇪', group: 'Group E' },
-      { code: 'CUW',  name: 'Curaçao',                flag: '🇨🇼', group: 'Group E' },
-      { code: 'CIV',  name: "Côte d'Ivoire",          flag: '🇨🇮', group: 'Group E' },
-      { code: 'ECU',  name: 'Ecuador',                flag: '🇪🇨', group: 'Group E' },
-      { code: 'NED',  name: 'Netherlands',            flag: '🇳🇱', group: 'Group F' },
-      { code: 'JPN',  name: 'Japan',                  flag: '🇯🇵', group: 'Group F' },
-      { code: 'SWE',  name: 'Sweden',                 flag: '🇸🇪', group: 'Group F' },
-      { code: 'TUN',  name: 'Tunisia',                flag: '🇹🇳', group: 'Group F' },
-      { code: 'BEL',  name: 'Belgium',                flag: '🇧🇪', group: 'Group G' },
-      { code: 'EGY',  name: 'Egypt',                  flag: '🇪🇬', group: 'Group G' },
-      { code: 'IRN',  name: 'Iran',                   flag: '🇮🇷', group: 'Group G' },
-      { code: 'NZL',  name: 'New Zealand',            flag: '🇳🇿', group: 'Group G' },
-      { code: 'ESP',  name: 'Spain',                  flag: '🇪🇸', group: 'Group H' },
-      { code: 'CPV',  name: 'Cape Verde',             flag: '🇨🇻', group: 'Group H' },
-      { code: 'KSA',  name: 'Saudi Arabia',           flag: '🇸🇦', group: 'Group H' },
-      { code: 'URU',  name: 'Uruguay',                flag: '🇺🇾', group: 'Group H' },
-      { code: 'FRA',  name: 'France',                 flag: '🇫🇷', group: 'Group I' },
-      { code: 'SEN',  name: 'Senegal',                flag: '🇸🇳', group: 'Group I' },
-      { code: 'IRQ',  name: 'Iraq',                   flag: '🇮🇶', group: 'Group I' },
-      { code: 'NOR',  name: 'Norway',                 flag: '🇳🇴', group: 'Group I' },
-      { code: 'ARG',  name: 'Argentina',              flag: '🇦🇷', group: 'Group J' },
-      { code: 'ALG',  name: 'Algeria',                flag: '🇩🇿', group: 'Group J' },
-      { code: 'AUT',  name: 'Austria',                flag: '🇦🇹', group: 'Group J' },
-      { code: 'JOR',  name: 'Jordan',                 flag: '🇯🇴', group: 'Group J' },
-      { code: 'POR',  name: 'Portugal',               flag: '🇵🇹', group: 'Group K' },
-      { code: 'COD',  name: 'DR Congo',               flag: '🇨🇩', group: 'Group K' },
-      { code: 'UZB',  name: 'Uzbekistan',             flag: '🇺🇿', group: 'Group K' },
-      { code: 'COL',  name: 'Colombia',               flag: '🇨🇴', group: 'Group K' },
-      { code: 'ENG',  name: 'England',                flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', group: 'Group L' },
-      { code: 'CRO',  name: 'Croatia',                flag: '🇭🇷', group: 'Group L' },
-      { code: 'GHA',  name: 'Ghana',                  flag: '🇬🇭', group: 'Group L' },
-      { code: 'PAN',  name: 'Panama',                 flag: '🇵🇦', group: 'Group L' },
+      { code: 'MEX', name: 'Mexico',                flag: '🇲🇽', group: 'Group A',
+        fact: "Mexico reached the Round of 16 in 7 consecutive World Cups between 1986 and 2018 — but have never gone any further, earning the unenviable nickname 'the Round of 16 kings'.",
+        winPct: 1.5 },
+      { code: 'RSA', name: 'South Africa',           flag: '🇿🇦', group: 'Group A',
+        fact: "South Africa hosted the 2010 World Cup — the first on African soil — but became the first ever host nation to be knocked out in the group stage, losing to Uruguay and drawing with Mexico.",
+        winPct: 0.1 },
+      { code: 'KOR', name: 'South Korea',            flag: '🇰🇷', group: 'Group A',
+        fact: "South Korea pulled off one of football's greatest upsets by reaching the semi-finals on home soil in 2002, knocking out Spain and Italy along the way.",
+        winPct: 0.8 },
+      { code: 'CZE', name: 'Czech Republic',         flag: '🇨🇿', group: 'Group A',
+        fact: "As Czechoslovakia, they reached the World Cup final twice — in 1934 and 1962. The Czech Republic have qualified since but never replicated that golden era.",
+        winPct: 0.3 },
+      { code: 'CAN', name: 'Canada',                 flag: '🇨🇦', group: 'Group B',
+        fact: "Canada's only previous World Cup was 1986, where they lost all three games. After 36 years away they returned in 2022 — and now co-host the 2026 tournament on home soil.",
+        winPct: 0.5 },
+      { code: 'BIH', name: 'Bosnia and Herzegovina', flag: '🇧🇦', group: 'Group B',
+        fact: "Bosnia and Herzegovina made their World Cup debut in 2014, featuring Edin Dzeko who finished as one of the tournament's joint top scorers. A nation with real footballing heart.",
+        winPct: 0.2 },
+      { code: 'QAT', name: 'Qatar',                  flag: '🇶🇦', group: 'Group B',
+        fact: "Qatar became the first host nation in World Cup history to be eliminated in the group stage when they hosted in 2022, losing all three matches and scoring just 1 goal.",
+        winPct: 0.1 },
+      { code: 'SUI', name: 'Switzerland',            flag: '🇨🇭', group: 'Group B',
+        fact: "Switzerland are notorious for reaching knockout rounds but going no further — they have fallen at the Round of 16 stage in five of their last six World Cup appearances.",
+        winPct: 1.0 },
+      { code: 'BRA', name: 'Brazil',                 flag: '🇧🇷', group: 'Group C',
+        fact: "Brazil are the most successful World Cup nation with 5 titles (1958, 1962, 1970, 1994, 2002) and are the only team to have qualified for every single edition of the tournament.",
+        winPct: 11.0 },
+      { code: 'MAR', name: 'Morocco',                flag: '🇲🇦', group: 'Group C',
+        fact: "Morocco were the first African nation to reach a World Cup semi-final, doing so at the 2022 Qatar tournament before losing to eventual champions Argentina in the third-place play-off.",
+        winPct: 2.5 },
+      { code: 'HAI', name: 'Haiti',                  flag: '🇭🇹', group: 'Group C',
+        fact: "Haiti's only previous World Cup appearance was in 1974 in West Germany. After 52 years away, they are back — and the entire Caribbean nation is celebrating.",
+        winPct: 0.1 },
+      { code: 'SCO', name: 'Scotland',               flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', group: 'Group C',
+        fact: "Scotland have qualified for 8 World Cups but have never made it past the group stage — arguably the most lovably unlucky team in world football history.",
+        winPct: 0.2 },
+      { code: 'USA', name: 'United States',          flag: '🇺🇸', group: 'Group D',
+        fact: "The USA co-hosts the 2026 tournament and actually reached the semi-finals at the very first World Cup in 1930. They will be hoping home advantage makes all the difference.",
+        winPct: 2.0 },
+      { code: 'PAR', name: 'Paraguay',               flag: '🇵🇾', group: 'Group D',
+        fact: "Paraguay reached the Quarter-Finals in both 1954 and 2010, famed for defensive resilience. They once went 7 consecutive World Cup matches without conceding a single goal.",
+        winPct: 0.2 },
+      { code: 'AUS', name: 'Australia',              flag: '🇦🇺', group: 'Group D',
+        fact: "The 'Socceroos' had their finest World Cup in 2006, reaching the Quarter-Finals. In 2022 they did it again — only losing to eventual winners Argentina in the last eight.",
+        winPct: 0.5 },
+      { code: 'TUR', name: 'Turkey',                 flag: '🇹🇷', group: 'Group D',
+        fact: "Turkey finished 3rd at the 2002 World Cup, with Hakan Sukur scoring the fastest ever World Cup goal — just 11 seconds into the third-place play-off against South Korea.",
+        winPct: 0.8 },
+      { code: 'GER', name: 'Germany',                flag: '🇩🇪', group: 'Group E',
+        fact: "Germany are four-time World Cup winners (1954, 1974, 1990, 2014) and have appeared in 8 finals — more than any other nation. The ultimate tournament machine.",
+        winPct: 7.0 },
+      { code: 'CUW', name: 'Curaçao',                flag: '🇨🇼', group: 'Group E',
+        fact: "Curaçao are making their World Cup debut in 2026! The island nation of just 150,000 people punches far above its weight, producing players for multiple international teams.",
+        winPct: 0.1 },
+      { code: 'CIV', name: "Côte d'Ivoire",          flag: '🇨🇮', group: 'Group E',
+        fact: "Cote d'Ivoire were placed in the infamous 'Group of Death' at the 2006 World Cup alongside Argentina, Netherlands and Serbia — and despite Drogba's heroics, they went out.",
+        winPct: 0.4 },
+      { code: 'ECU', name: 'Ecuador',                flag: '🇪🇨', group: 'Group E',
+        fact: "Ecuador opened the 2022 World Cup in stunning fashion — Enner Valencia scored twice as they beat host nation Qatar 2-0 in the very first game of the tournament.",
+        winPct: 0.4 },
+      { code: 'NED', name: 'Netherlands',            flag: '🇳🇱', group: 'Group F',
+        fact: "The Netherlands have reached three World Cup finals (1974, 1978, 2010) and lost them all — earning the bittersweet title of the greatest team never to win the tournament.",
+        winPct: 5.0 },
+      { code: 'JPN', name: 'Japan',                  flag: '🇯🇵', group: 'Group F',
+        fact: "Japan knocked out both Germany and Spain in the 2022 group stage before pushing Croatia all the way to penalties in the Round of 16. A genuine dark horse for 2026.",
+        winPct: 1.2 },
+      { code: 'SWE', name: 'Sweden',                 flag: '🇸🇪', group: 'Group F',
+        fact: "Sweden finished 3rd at the 1994 World Cup in the USA and were runners-up on home soil in 1958. With Zlatan retired, a new generation now carries the Nordic torch.",
+        winPct: 1.0 },
+      { code: 'TUN', name: 'Tunisia',                flag: '🇹🇳', group: 'Group F',
+        fact: "Tunisia became the first African team to beat a European side at a World Cup, defeating Mexico in 1978. They have since appeared at 6 World Cups, mostly in the group stage.",
+        winPct: 0.1 },
+      { code: 'BEL', name: 'Belgium',                flag: '🇧🇪', group: 'Group G',
+        fact: "Belgium's 'Golden Generation' featuring De Bruyne, Hazard and Lukaku peaked with a 3rd-place finish at Russia 2018. With that era fading, a new Belgium must now step up.",
+        winPct: 2.0 },
+      { code: 'EGY', name: 'Egypt',                  flag: '🇪🇬', group: 'Group G',
+        fact: "Egypt are the most decorated Africa Cup of Nations nation with 7 titles, but their World Cup record is modest — their last appearance was all the way back in 1990.",
+        winPct: 0.2 },
+      { code: 'IRN', name: 'Iran',                   flag: '🇮🇷', group: 'Group G',
+        fact: "Iran famously beat the USA 2-1 at the 1998 World Cup in one of the most politically charged clashes in football history. They have now qualified for 7 World Cups in total.",
+        winPct: 0.1 },
+      { code: 'NZL', name: 'New Zealand',            flag: '🇳🇿', group: 'Group G',
+        fact: "New Zealand's finest World Cup moment came in 2010 when the 'All Whites' drew all three of their group stage games — the only unbeaten team at the entire tournament.",
+        winPct: 0.1 },
+      { code: 'ESP', name: 'Spain',                  flag: '🇪🇸', group: 'Group H',
+        fact: "Spain won their only World Cup in 2010 in South Africa, the peak of the golden tiki-taka era. They also won the Euros in 2008, 2012 and 2024 — a true football superpower.",
+        winPct: 9.0 },
+      { code: 'CPV', name: 'Cape Verde',             flag: '🇨🇻', group: 'Group H',
+        fact: "Cape Verde are making their World Cup debut in 2026! The Atlantic island archipelago has quietly produced several Premier League stars including Nelson Semedo.",
+        winPct: 0.1 },
+      { code: 'KSA', name: 'Saudi Arabia',           flag: '🇸🇦', group: 'Group H',
+        fact: "Saudi Arabia pulled off one of the greatest World Cup upsets ever in 2022, beating reigning champions Argentina 2-1 in the group stage — a genuine shock of the century.",
+        winPct: 0.3 },
+      { code: 'URU', name: 'Uruguay',                flag: '🇺🇾', group: 'Group H',
+        fact: "Uruguay are two-time World Cup winners (1930, 1950) and are statistically the most successful nation relative to population size in the entire history of the tournament.",
+        winPct: 1.5 },
+      { code: 'FRA', name: 'France',                 flag: '🇫🇷', group: 'Group I',
+        fact: "France have won the World Cup twice (1998, 2018) and reached the final in 2006 and 2022 too. With Mbappe leading the attack, they remain one of the tournament's firm favourites.",
+        winPct: 13.0 },
+      { code: 'SEN', name: 'Senegal',                flag: '🇸🇳', group: 'Group I',
+        fact: "Senegal's finest World Cup was 2002, when they beat defending champions France and reached the Quarter-Finals. They also won the Africa Cup of Nations in 2022.",
+        winPct: 1.0 },
+      { code: 'IRQ', name: 'Iraq',                   flag: '🇮🇶', group: 'Group I',
+        fact: "Iraq's only previous World Cup was in 1986 in Mexico, where they lost all three group games. After four decades away from the tournament, their return to 2026 is remarkable.",
+        winPct: 0.1 },
+      { code: 'NOR', name: 'Norway',                 flag: '🇳🇴', group: 'Group I',
+        fact: "Norway famously beat Brazil at the 1998 World Cup. Now with Erling Haaland leading the line, expectations are sky-high for a nation finally back on the world stage.",
+        winPct: 2.0 },
+      { code: 'ARG', name: 'Argentina',              flag: '🇦🇷', group: 'Group J',
+        fact: "Argentina are the reigning World Cup champions, winning in Qatar 2022 with Messi finally claiming the one trophy that had eluded him. Three titles in total (1978, 1986, 2022).",
+        winPct: 15.0 },
+      { code: 'ALG', name: 'Algeria',                flag: '🇩🇿', group: 'Group J',
+        fact: "Algeria caused a major upset in 1982 by beating West Germany 2-1. They reached the Round of 16 in 2014 — their best ever World Cup run — pushing Germany to extra time.",
+        winPct: 0.3 },
+      { code: 'AUT', name: 'Austria',                flag: '🇦🇹', group: 'Group J',
+        fact: "Austria finished 3rd at the 1954 World Cup and their 'Wunderteam' of the 1930s was considered the greatest side of its era. They are now a rising force in European football once again.",
+        winPct: 0.5 },
+      { code: 'JOR', name: 'Jordan',                 flag: '🇯🇴', group: 'Group J',
+        fact: "Jordan are making their World Cup debut in 2026 — a historic milestone. They reached the 2023 Asian Cup final and have been on a rapid rise under their ambitious football federation.",
+        winPct: 0.1 },
+      { code: 'POR', name: 'Portugal',               flag: '🇵🇹', group: 'Group K',
+        fact: "Portugal's best World Cup finish remains 3rd place in 1966, with Eusebio as top scorer. Ronaldo's era brought a semi-final in 2006, but the ultimate prize still eludes them.",
+        winPct: 5.0 },
+      { code: 'COD', name: 'DR Congo',               flag: '🇨🇩', group: 'Group K',
+        fact: "As Zaire in 1974, they became the first sub-Saharan African nation at a World Cup. One player memorably ran out of the wall and booted the ball away during a Brazilian free-kick.",
+        winPct: 0.2 },
+      { code: 'UZB', name: 'Uzbekistan',             flag: '🇺🇿', group: 'Group K',
+        fact: "Uzbekistan are making their World Cup debut in 2026, becoming the first Central Asian nation ever to qualify for the tournament. A landmark moment for the entire region.",
+        winPct: 0.1 },
+      { code: 'COL', name: 'Colombia',               flag: '🇨🇴', group: 'Group K',
+        fact: "Colombia's best World Cup was 2014, where James Rodriguez won the Golden Boot with 6 goals. His stunning volley against Uruguay was voted goal of the entire tournament.",
+        winPct: 1.5 },
+      { code: 'ENG', name: 'England',                flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', group: 'Group L',
+        fact: "England's only World Cup win came in 1966 on home soil. They have since reached two more semi-finals (1990 and 2018) — and it is absolutely, definitely coming home in 2026.",
+        winPct: 8.0 },
+      { code: 'CRO', name: 'Croatia',                flag: '🇭🇷', group: 'Group L',
+        fact: "Croatia are the ultimate overachievers — runners-up in 2018 and 3rd place in 2022, all with a population of just 4 million people. Truly remarkable.",
+        winPct: 1.2 },
+      { code: 'GHA', name: 'Ghana',                  flag: '🇬🇭', group: 'Group L',
+        fact: "Ghana came agonisingly close to being the first African team in a World Cup semi-final in 2010, before Uruguay's Luis Suarez infamously handled on the line to deny them.",
+        winPct: 0.3 },
+      { code: 'PAN', name: 'Panama',                 flag: '🇵🇦', group: 'Group L',
+        fact: "Panama made their World Cup debut in 2018 and scored their first ever World Cup goal through Roman Torres. The entire country reportedly came to a standstill to celebrate.",
+        winPct: 0.1 },
     ];
 
     // ─── STATE ─────────────────────────────────────────────────
-    let allNames = [];        // all 48 names
-    let remainingNames = [];  // names not yet drawn
-    let assignments = {};     // code → name
-    let isDrawing = false;    // lock while animation runs
+    let allNames = [];           // all 48 names
+    let remainingNames = [];     // names not yet drawn
+    let assignments = {};        // code → name
+    let isDrawing = false;       // lock while animation runs
+    let lastDrawnCountry = null; // used by modal "Draw Next" button
 
     // ─── SETUP SCREEN ──────────────────────────────────────────
     const textarea = document.getElementById('names-input');
@@ -745,10 +1195,57 @@ Dan Gosling</textarea>
         });
       });
 
-      // Show complete banner when all done
+      // Show complete banner + leaderboard when all done
       if (allDrawn && Object.keys(assignments).length === COUNTRIES.length) {
         document.getElementById('complete-banner').classList.add('visible');
+        renderLeaderboard();
       }
+    }
+
+    // ─── LEADERBOARD ───────────────────────────────────────────
+    function renderLeaderboard() {
+      const wrap = document.getElementById('leaderboard-wrap');
+      if (wrap.classList.contains('visible')) return; // only render once
+      wrap.classList.add('visible');
+
+      const medals = ['🥇', '🥈', '🥉'];
+      const sorted = [...COUNTRIES].sort((a, b) => b.winPct - a.winPct);
+
+      const body = document.getElementById('leaderboard-body');
+      body.innerHTML = '';
+
+      sorted.forEach((c, i) => {
+        const rank     = i + 1;
+        const pct      = c.winPct;
+        const pctText  = pct >= 1 ? Math.round(pct) + '%' : pct + '%';
+        const barWidth = Math.min(100, (pct / 15) * 100).toFixed(1);
+        const rankClass = rank <= 3 ? ` rank-${rank}` : '';
+        const medal    = rank <= 3 ? medals[rank - 1] : '';
+
+        const row = document.createElement('div');
+        row.className = 'lb-row' + rankClass;
+        row.innerHTML = `
+          <div class="lb-rank">${rank}</div>
+          <div class="lb-medal">${medal}</div>
+          <div class="lb-flag">${c.flag}</div>
+          <div class="lb-info">
+            <div class="lb-country">${c.name}</div>
+            <div class="lb-person">${assignments[c.code] || '—'}</div>
+          </div>
+          <div class="lb-odds">
+            <span class="lb-pct">${pctText}</span>
+            <div class="lb-bar-track">
+              <div class="lb-bar-fill" style="width:${barWidth}%"></div>
+            </div>
+          </div>
+        `;
+        body.appendChild(row);
+      });
+
+      // Scroll into view after a short delay
+      setTimeout(() => {
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 500);
     }
 
     // ─── DRAW FOR A SPECIFIC COUNTRY ──────────────────────────
@@ -779,13 +1276,8 @@ Dan Gosling</textarea>
         updateInfoBar();
         renderTable();
 
-        // Reset slot bar to idle
-        document.getElementById('slot-bar-flag').textContent = '⚽';
-        document.getElementById('slot-bar-label').textContent = 'Drawing for';
-        document.getElementById('slot-bar-country-name').textContent = '—';
-        const nameEl = document.getElementById('slot-bar-name');
-        nameEl.textContent = 'Click a country below ↓';
-        nameEl.classList.add('idle');
+        // Show the result modal (slot bar resets when modal is closed)
+        showModal(country, winner);
       });
     }
 
@@ -829,6 +1321,202 @@ Dan Gosling</textarea>
       }
 
       tick();
+    }
+
+    // ─── MODAL ─────────────────────────────────────────────────
+    function showModal(country, winner) {
+      lastDrawnCountry = country;
+
+      document.getElementById('modal-flag').textContent        = country.flag;
+      document.getElementById('modal-country-name').textContent = country.name;
+      document.getElementById('modal-group-tag').textContent   = country.group;
+      document.getElementById('modal-winner-name').textContent = winner;
+      document.getElementById('modal-fact-text').textContent   = country.fact;
+
+      const pct = country.winPct;
+      document.getElementById('modal-odds-pct').textContent =
+        pct >= 1 ? Math.round(pct) + '%' : pct + '%';
+
+      // Reset bar to 0 before animating in
+      document.getElementById('modal-odds-bar-fill').style.width = '0%';
+
+      // Show / hide "Draw Next" button
+      const nextBtn = document.getElementById('modal-btn-next');
+      nextBtn.style.display = findNextCountry(country.code) ? 'block' : 'none';
+
+      document.getElementById('modal-overlay').classList.add('visible');
+
+      // Hot-team badge + confetti for strong contenders (>= 2% win chance)
+      const hotBadge = document.getElementById('modal-hot-badge');
+      if (pct >= 2) {
+        hotBadge.classList.add('visible');
+        launchConfetti();
+      } else {
+        hotBadge.classList.remove('visible');
+      }
+
+      // Animate bar after modal appears
+      setTimeout(() => {
+        const barWidth = Math.min(100, (pct / 15) * 100);
+        document.getElementById('modal-odds-bar-fill').style.width = barWidth + '%';
+      }, 80);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('visible');
+      document.getElementById('modal-odds-bar-fill').style.width = '0%';
+
+      // Reset slot bar to idle
+      document.getElementById('slot-bar-flag').textContent       = '⚽';
+      document.getElementById('slot-bar-label').textContent      = 'Drawing for';
+      document.getElementById('slot-bar-country-name').textContent = '—';
+      const nameEl = document.getElementById('slot-bar-name');
+      nameEl.textContent = remainingNames.length > 0
+        ? 'Click a country below ↓'
+        : 'Draw complete! 🏆';
+      nameEl.classList.add('idle');
+    }
+
+    function findNextCountry(currentCode) {
+      const idx = COUNTRIES.findIndex(c => c.code === currentCode);
+      // Search forward from the current position
+      for (let i = idx + 1; i < COUNTRIES.length; i++) {
+        if (!assignments[COUNTRIES[i].code]) return COUNTRIES[i];
+      }
+      // Wrap around to the beginning
+      for (let i = 0; i < idx; i++) {
+        if (!assignments[COUNTRIES[i].code]) return COUNTRIES[i];
+      }
+      return null; // all drawn
+    }
+
+    function drawNext() {
+      const next = findNextCountry(lastDrawnCountry.code);
+      closeModal();
+      if (!next) return;
+      setTimeout(() => {
+        const row = document.getElementById('row-' + next.code);
+        if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => drawForCountry(next), 400);
+      }, 150);
+    }
+
+    // Close modal when clicking the dark overlay background
+    document.getElementById('modal-overlay').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ─── CONFETTI CANNON ANIMATION ─────────────────────────────
+    // Fires two burst cannons from the bottom corners, like Google's World Cup celebration
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx    = canvas.getContext('2d');
+
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const COLORS = [
+        '#C6F432', // app lime
+        '#FFD700', // gold
+        '#FF5252', // red
+        '#448AFF', // blue
+        '#FF80AB', // pink
+        '#FFFFFF', // white
+        '#FF9100', // orange
+        '#B2FF59', // light green
+        '#EA80FC', // purple
+        '#80D8FF', // light blue
+      ];
+
+      const particles = [];
+
+      // Spawn a burst of particles from (ox, oy) aimed at `aimAngle` with `spread` radians of spread
+      function spawnCannon(ox, oy, aimAngle, spread, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = aimAngle + (Math.random() - 0.5) * spread;
+          const speed = Math.random() * 20 + 12;
+          particles.push({
+            x:       ox,
+            y:       oy,
+            vx:      Math.cos(angle) * speed,
+            vy:      Math.sin(angle) * speed,
+            w:       Math.random() * 11 + 5,   // width of rectangle
+            h:       Math.random() * 5  + 2,   // height of rectangle
+            color:   COLORS[Math.floor(Math.random() * COLORS.length)],
+            rot:     Math.random() * Math.PI * 2,
+            rotV:    (Math.random() - 0.5) * 0.25,
+            opacity: 1,
+            circle:  Math.random() < 0.3,      // 30% are dots, 70% are strips
+          });
+        }
+      }
+
+      const W = canvas.width, H = canvas.height;
+
+      // Left cannon  → fires upper-right  (-1.1 rad ≈ 63° above horizontal)
+      spawnCannon(0, H, -1.1, 1.05, 85);
+      // Right cannon → fires upper-left   (-2.0 rad ≈ 115° from +x axis)
+      spawnCannon(W, H, -2.0, 1.05, 85);
+
+      const GRAVITY  = 0.38;
+      const DURATION = 4500; // ms
+      let   t0       = null;
+
+      function frame(ts) {
+        if (!t0) t0 = ts;
+        const elapsed  = ts - t0;
+        const progress = elapsed / DURATION;
+
+        ctx.clearRect(0, 0, W, H);
+
+        let alive = false;
+        for (const p of particles) {
+          // Physics
+          p.vx  += (Math.random() - 0.5) * 0.3; // gentle flutter
+          p.vx  *= 0.994;                         // light air resistance
+          p.vy  += GRAVITY;
+          p.x   += p.vx;
+          p.y   += p.vy;
+          p.rot += p.rotV;
+
+          // Fade out in the final 45% of the animation
+          if (progress > 0.55) {
+            p.opacity = Math.max(0, 1 - (progress - 0.55) / 0.45);
+          }
+
+          if (p.y < H + 40 && p.opacity > 0) alive = true;
+
+          // Draw
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.circle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+
+        if (alive && elapsed < DURATION * 1.8) {
+          requestAnimationFrame(frame);
+        } else {
+          canvas.style.display = 'none';
+          ctx.clearRect(0, 0, W, H);
+        }
+      }
+
+      requestAnimationFrame(frame);
     }
   </script>
 </body>
